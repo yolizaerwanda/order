@@ -2,11 +2,16 @@ pipeline {
     agent any
 
     tools {
-        git 'git'
         gradle 'Gradle'
     }
 
     stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
         stage('Check Tools') {
             steps {
                 bat 'git --version'
