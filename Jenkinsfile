@@ -14,7 +14,6 @@ pipeline {
 
         stage('Check Tools') {
             steps {
-                bat 'git --version'
                 bat 'gradle --version'
             }
         }
