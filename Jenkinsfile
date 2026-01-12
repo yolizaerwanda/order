@@ -2,14 +2,21 @@ pipeline {
     agent any
 
     tools {
-        jdk 'JDK21'
-        maven 'Maven3'
+        git 'Default'
+        gradle 'Gradle'
     }
 
     stages {
+        stage('Check Tools') {
+            steps {
+                bat 'git --version'
+                bat 'gradle --version'
+            }
+        }
+
         stage('Build') {
             steps {
-                bat '"C:\\Windows\\System32\\cmd.exe" /c mvn clean package -DskipTests'
+                bat 'gradle build'
             }
         }
     }
